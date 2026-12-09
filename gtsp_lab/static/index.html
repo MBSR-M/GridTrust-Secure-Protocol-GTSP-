@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d151c">
+  <title>GridTrust Protocol Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div id="login" class="login-screen" hidden>
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="brand-icon">✳</div><p class="eyebrow">GRIDTRUST PROTOCOL LAB</p>
+    <h1 id="login-title">A safer place to experiment.</h1>
+    <p>Enter the temporary local access token shown in the terminal when the lab was started.</p>
+    <form id="login-form"><label for="login-token">Local access token</label><input type="password" id="login-token" autocomplete="off" required autofocus><button class="primary wide">Enter the lab <span>→</span></button></form>
+    <p id="login-error" class="error" role="alert"></p><p class="login-foot">LOCAL SIMULATION · NO REAL DEVICES</p>
+  </section>
+</div>
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✳</div><div><strong>GridTrust</strong><small>PROTOCOL LAB</small></div></div>
+    <div class="top-divider"></div><div class="lab-name"><span class="label-sm">WORKSPACE</span><input id="lab-name" maxlength="80" aria-label="Lab name" value="Smart meter secure reading"></div>
+    <div class="top-actions"><span class="env"><span class="status-dot"></span> Local sandbox</span><button id="save" class="btn subtle">↓ <span>Save lab</span></button><button id="export" class="btn subtle">↗ <span>Export</span></button><button id="run" class="btn primary">▶ <span>Run simulation</span></button><button id="logout" class="icon-btn" aria-label="Sign out" title="Sign out">↪</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="palette panel">
+      <div class="panel-top"><div><p class="eyebrow">BUILD YOUR LAB</p><h2>Components</h2></div><span class="tiny-icon">⊞</span></div>
+      <p class="intro">Drag a component onto the canvas or click to add it.</p>
+      <div class="search-wrap"><span>⌕</span><input id="palette-search" type="search" placeholder="Find a component" aria-label="Search components"></div>
+      <div class="section-caption">DEVICES <span>04</span></div>
+      <div class="palette-list" id="palette-devices">
+        <button class="palette-item" data-type="meter" draggable="true"><span class="type-icon mint">▤</span><span><strong>Smart Meter</strong><small>Energy device</small></span><b>＋</b></button>
+        <button class="palette-item" data-type="gateway" draggable="true"><span class="type-icon blue">▦</span><span><strong>Gateway</strong><small>Edge connection</small></span><b>＋</b></button>
+        <button class="palette-item" data-type="sensor" draggable="true"><span class="type-icon purple">◉</span><span><strong>IoT Sensor</strong><small>Virtual endpoint</small></span><b>＋</b></button>
+      </div>
+      <div class="section-caption">TRUST &amp; SECURITY <span>02</span></div>
+      <div class="palette-list">
+        <button class="palette-item" data-type="authority" draggable="true"><span class="type-icon amber">◇</span><span><strong>Trust Authority</strong><small>Identity issuer</small></span><b>＋</b></button>
+        <button class="palette-item" data-type="attacker" draggable="true"><span class="type-icon coral">⚑</span><span><strong>Attack Simulator</strong><small>Defensive testing</small></span><b>＋</b></button>
+      </div>
+      <div class="section-caption">OBSERVABILITY <span>01</span></div>
+      <div class="palette-list"><button class="palette-item" data-type="monitor" draggable="true"><span class="type-icon slate">▥</span><span><strong>Monitor</strong><small>Events &amp; traces</small></span><b>＋</b></button></div>
+      <div class="palette-note"><span>✦</span><p><strong>New to the lab?</strong><br>Start with the example topology, then run a simulation.</p></div>
+    </aside>
+    <main class="main-area">
+      <div class="canvas-head"><div><div class="breadcrumbs">WORKSPACES <span>/</span> <strong>PROTOCOL LAB</strong></div><h1>Protocol Lab Canvas <span class="beta">LOCAL PREVIEW</span></h1><p>Design a topology and explore how a trusted exchange could behave.</p></div><div class="canvas-head-right"><span class="simulation-chip">◌ SIMULATION ONLY</span><button id="validate" class="btn light">✓ Validate</button></div></div>
+      <div class="canvas-wrapper">
+        <div class="canvas-toolbar"><div class="tool-group"><button id="tool-select" class="tool active" title="Select and drag nodes" aria-label="Select and drag nodes">↖</button><button id="tool-link" class="tool" title="Connect two nodes" aria-label="Connect two nodes">⌁</button><span class="sep"></span><button id="undo" class="tool" title="Undo" aria-label="Undo">↶</button><button id="redo" class="tool" title="Redo" aria-label="Redo">↷</button></div><span id="canvas-hint">Drag nodes to arrange · select two nodes to connect</span><button id="reset" class="tool reset-tool" title="Reset example" aria-label="Reset example">⟲</button></div>
+        <div id="canvas" class="canvas" tabindex="0" aria-label="Topology canvas; use arrow keys to move a selected node"><div id="stage" class="stage"><svg id="links" aria-label="Links"></svg><div id="nodes"></div></div></div>
+        <div class="canvas-bottom"><div class="legend"><span><i class="legend-dot trust"></i> Trust authority</span><span><i class="legend-dot device"></i> Device</span><span><i class="legend-dot link"></i> Simulated link</span></div><div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit" aria-label="Reset zoom">⌗</button></div></div>
+      </div>
+      <section class="console panel" aria-label="Simulation analysis">
+        <div class="console-header"><div><p class="eyebrow">OBSERVE &amp; ANALYZE</p><h2>Experiment console</h2></div><div class="console-tabs"><button class="tab active" data-tab="events">Event timeline</button><button class="tab" data-tab="messages">Message inspector</button><button class="tab" data-tab="tests">Test results</button></div><span id="event-count" class="counter">0 EVENTS</span></div>
+        <div id="console-content" class="console-content"><div class="console-empty"><span>◌</span><div><strong>Your timeline is ready</strong><p>Run a simulation to see the steps and decisions here.</p></div></div></div>
+      </section>
+    </main>
+    <aside class="inspector panel">
+      <div class="inspector-head"><div><p class="eyebrow">CONFIGURATION</p><h2 id="inspector-title">Lab overview</h2></div><span class="tiny-icon">☷</span></div>
+      <div id="inspector-body"></div>
+      <div class="inspector-footer"><span class="status-dot"></span> Sandbox engine ready <span class="footer-mark">ⓘ</span></div>
+    </aside>
+  </div>
+  <footer class="statusbar"><div><span class="status-dot"></span> SIMULATION ENGINE <strong>READY</strong><span class="footer-sep">│</span> No real device traffic</div><div>GTSP LAB <span> · </span> LOCAL PREVIEW</div></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/app.js" defer></script>
+</body></html>

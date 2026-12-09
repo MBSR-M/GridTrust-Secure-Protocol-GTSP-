@@ -11,6 +11,8 @@ This repository contains **VERGE** (Verified Energy and Resilient Gateway Exchan
 - [GTSP product and technical plan](docs/GTSP-product-technical-plan.md) — product architecture, security, commercialization, roadmap and pilot proposals.
 - [Experimental gateway adapter](gateway/README.md) — simulated meter read over the prototype protocol.
 - [Local control-plane demonstration](gtsp/README.md) — tenant-filtered device registry and status API.
+- [GTSP Protocol Lab](gtsp_lab/README.md) — an interactive, local-only topology and security simulation.
+- [GTSP Lab product requirements](docs/GTSP-Lab-product-requirements.md) — user journeys, proposed architecture and roadmap.
 
 The protocol prototype implements a TLS 1.3 mutually authenticated TCP demonstration, signed scoped capabilities, connection-scoped sequence checking and an in-memory audit chain for a simulated read-only command. Durable replay protection, offline authorization, firmware updates, attestation, signed receipts, group communication, safe transaction recovery and most other advanced features are design work and are not implemented. The disconnected control-plane demo uses local HTTP, static tokens and SQLite; quarantine is a database flag with no device enforcement. See the component READMEs for complete limitations.
 
@@ -26,6 +28,17 @@ python -m build --wheel
 ```
 
 The wheel is written to `dist/`. The requirements file lists runtime dependencies; the `build` package is only needed to build the wheel.
+
+## Start GTSP Protocol Lab
+
+From the repository root with the virtual environment active:
+
+```powershell
+python -m pip install -e .
+python -m gtsp_lab
+```
+
+Open `http://127.0.0.1:8765/` and enter the temporary access token printed in that terminal. Keep the terminal open while using the lab; Ctrl+C stops it. A new token is generated at every launch. The lab is a single-user local simulation and does not test real cryptography or devices. Details and limitations are in [GTSP Protocol Lab](gtsp_lab/README.md).
 
 ## Run the demonstrations
 
