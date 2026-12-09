@@ -14,18 +14,42 @@ This repository contains **VERGE** (Verified Energy and Resilient Gateway Exchan
 
 The protocol prototype implements a TLS 1.3 mutually authenticated TCP demonstration, signed scoped capabilities, connection-scoped sequence checking and an in-memory audit chain for a simulated read-only command. Durable replay protection, offline authorization, firmware updates, attestation, signed receipts, group communication, safe transaction recovery and most other advanced features are design work and are not implemented. The disconnected control-plane demo uses local HTTP, static tokens and SQLite; quarantine is a database flag with no device enforcement. See the component READMEs for complete limitations.
 
-## Run the demonstration
+## Install and build a wheel
 
-From `securelink` in PowerShell with Python 3.10 or later:
+From the repository root in an activated Python 3.10+ virtual environment:
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .
-.\.venv\Scripts\python.exe -m examples.demo
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+python -m pip install -r requirements.txt
+python -m pip install .
+python -m pip install build
+python -m build --wheel
 ```
 
-Use an installed Python version of at least 3.10 in place of `py -3.13` if needed. Demo certificates and keys are generated locally for testing only.
+The wheel is written to `dist/`. The requirements file lists runtime dependencies; the `build` package is only needed to build the wheel.
+
+## Run the demonstrations
+
+After installing the root package:
+
+```powershell
+python -m verge.demo
+python -m gateway.demo
+```
+
+Both demos use temporary test keys and a simulated meter value, not real device readings. The protocol tests can be run from `securelink` using `python -m unittest discover -s tests -v`.
+
+## Interactive API documentation
+
+There is no graphical fleet-management dashboard. The control-plane demo provides an interactive FastAPI documentation page. In an activated environment at the repository root, configure a fresh local token and start it:
+
+```powershell
+$token = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:GTSP_DATABASE_URL = 'sqlite+aiosqlite:///./gtsp-demo.db'
+$env:GTSP_ADMIN_TOKENS_JSON = ConvertTo-Json -Compress -InputObject @(@{token=$token; tenant='utility_a'; actor='operator_1'; role='operator'})
+python -m uvicorn control_plane.app:from_env --factory --host 127.0.0.1 --port 8000
+```
+
+Visit `http://127.0.0.1:8000/docs`. Operations require an HTTP `Authorization` header value `Bearer <token>`; the token is stored in `$token` in the terminal where the server started. Stop the server with Ctrl+C. This is for local API testing only. See [control-plane demo](gtsp/README.md) for endpoint details and limitations.
 
 ## License
 

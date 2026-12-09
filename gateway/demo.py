@@ -3,7 +3,7 @@ import asyncio
 import tempfile
 import time
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from examples.certs import setup
+from verge.demo_certs import setup
 from verge import Capability, VergeClient, VergeServer, client_tls, issue_capability, server_tls
 from gateway.meter import MeterGateway
 
